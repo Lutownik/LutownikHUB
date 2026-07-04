@@ -1,0 +1,432 @@
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local UserInputService = game:GetService("UserInputService")
+local RunService = game:GetService("RunService")
+local Lighting = game:GetService("Lighting")
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "LutownikHubMenu"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
+
+local MainFrame = Instance.new("Frame")
+MainFrame.Size = UDim2.new(0, 220, 0, 395)
+MainFrame.Position = UDim2.new(0.5, -110, 0.5, -197)
+MainFrame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+MainFrame.BorderSizePixel = 2
+MainFrame.BorderColor3 = Color3.fromRGB(40, 40, 40)
+MainFrame.Active = true
+MainFrame.Visible = false
+MainFrame.Parent = ScreenGui
+
+local KeyFrame = Instance.new("Frame")
+KeyFrame.Size = UDim2.new(0, 220, 0, 150)
+KeyFrame.Position = UDim2.new(0.5, -110, 0.5, -75)
+KeyFrame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+KeyFrame.BorderSizePixel = 2
+KeyFrame.BorderColor3 = Color3.fromRGB(40, 40, 40)
+KeyFrame.Active = true
+KeyFrame.Parent = ScreenGui
+
+local KeyTitle = Instance.new("TextLabel")
+KeyTitle.Size = UDim2.new(1, 0, 0, 40)
+KeyTitle.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+KeyTitle.BorderSizePixel = 1
+KeyTitle.BorderColor3 = Color3.fromRGB(40, 40, 40)
+KeyTitle.Text = "  ENTER KEY"
+KeyTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+KeyTitle.TextXAlignment = Enum.TextXAlignment.Left
+KeyTitle.Font = Enum.Font.Code
+KeyTitle.TextSize = 14
+KeyTitle.Parent = KeyFrame
+
+local KeyInput = Instance.new("TextBox")
+KeyInput.Size = UDim2.new(1, -40, 0, 30)
+KeyInput.Position = UDim2.new(0, 20, 0, 55)
+KeyInput.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+KeyInput.BorderSizePixel = 1
+KeyInput.BorderColor3 = Color3.fromRGB(45, 45, 45)
+KeyInput.Text = ""
+KeyInput.PlaceholderText = "Password..."
+KeyInput.PlaceholderColor3 = Color3.fromRGB(80, 80, 80)
+KeyInput.TextColor3 = Color3.fromRGB(255, 255, 255)
+KeyInput.Font = Enum.Font.Code
+KeyInput.TextSize = 13
+KeyInput.ClearTextOnFocus = true
+KeyInput.Parent = KeyFrame
+
+local SubmitBtn = Instance.new("TextButton")
+SubmitBtn.Size = UDim2.new(1, -40, 0, 32)
+SubmitBtn.Position = UDim2.new(0, 20, 0, 95)
+SubmitBtn.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+SubmitBtn.BorderSizePixel = 1
+SubmitBtn.BorderColor3 = Color3.fromRGB(45, 45, 45)
+SubmitBtn.Text = "SUBMIT"
+SubmitBtn.TextColor3 = Color3.fromRGB(255, 50, 50)
+SubmitBtn.Font = Enum.Font.Code
+SubmitBtn.TextSize = 13
+SubmitBtn.Parent = KeyFrame
+
+local function checkKey()
+    if KeyInput.Text == "2137" then
+        KeyFrame:Destroy()
+        MainFrame.Visible = true
+    else
+        KeyInput.Text = ""
+        KeyInput.PlaceholderText = "WRONG PASSWORD!"
+    end
+end
+
+SubmitBtn.MouseButton1Click:Connect(checkKey)
+KeyInput.FocusLost:Connect(function(enterPressed) if enterPressed then checkKey() end end)
+local function makeDraggable(frame)
+    local dragging, dragInput, dragStart, startPos
+    frame.InputBegan:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+            dragging = true dragStart = input.Position startPos = frame.Position
+            input.Changed:Connect(function() if input.UserInputState == Enum.UserInputState.End then dragging = false end end)
+        end
+    end)
+    frame.InputChanged:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then dragInput = input end
+    end)
+    UserInputService.InputChanged:Connect(function(input)
+        if input == dragInput and dragging then
+            local delta = input.Position - dragStart
+            frame.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+        end
+    end)
+end
+makeDraggable(KeyFrame) makeDraggable(MainFrame)
+
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, 0, 0, 40)
+Title.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+Title.BorderSizePixel = 1
+Title.BorderColor3 = Color3.fromRGB(40, 40, 40)
+Title.Text = "  LUTOWNIK HUB"
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.TextXAlignment = Enum.TextXAlignment.Left
+Title.Font = Enum.Font.Code
+Title.TextSize = 14
+Title.Parent = MainFrame
+
+local ICON_COLOR = Color3.fromRGB(120, 120, 120)
+
+local HomeIcon = Instance.new("TextButton")
+HomeIcon.Size = UDim2.new(0, 30, 0, 40)
+HomeIcon.Position = UDim2.new(1, -65, 0, 0)
+HomeIcon.BackgroundTransparency = 1
+HomeIcon.Text = "HOME"
+HomeIcon.TextColor3 = ICON_COLOR
+HomeIcon.TextSize = 11
+HomeIcon.Font = Enum.Font.Code
+HomeIcon.Parent = Title
+
+local SettingsIcon = Instance.new("TextButton")
+SettingsIcon.Size = UDim2.new(0, 30, 0, 40)
+SettingsIcon.Position = UDim2.new(1, -35, 0, 0)
+SettingsIcon.BackgroundTransparency = 1
+SettingsIcon.Text = "⚙"
+SettingsIcon.TextColor3 = ICON_COLOR
+SettingsIcon.TextSize = 18
+SettingsIcon.Font = Enum.Font.Code
+SettingsIcon.Parent = Title
+
+local Container = Instance.new("Frame")
+Container.Size = UDim2.new(1, -20, 1, -85)
+Container.Position = UDim2.new(0, 10, 0, 45)
+Container.BackgroundTransparency = 1
+Container.Parent = MainFrame
+
+local Credits = Instance.new("TextLabel")
+Credits.Size = UDim2.new(1, 0, 0, 15)
+Credits.Position = UDim2.new(0, 0, 1, -15)
+Credits.BackgroundTransparency = 1
+Credits.Text = "By: Lutownik"
+Credits.TextColor3 = Color3.fromRGB(100, 100, 100)
+Credits.Font = Enum.Font.Code
+Credits.TextSize = 10
+Credits.Parent = MainFrame
+local states = { speed = false, infJump = false, noclip = false, fly = false, esp = false, aimbot = false, xray = false, fullbright = false }
+local customWalkSpeed = 100
+local customFlySpeed = 50
+local flyConnection
+local aimConnection
+local createdButtons = {}
+local originalTransparencies = {}
+local originalLighting = { Ambient = Lighting.Ambient, OutdoorAmbient = Lighting.OutdoorAmbient, Brightness = Lighting.Brightness, ClockTime = Lighting.ClockTime }
+
+local UIListLayout = Instance.new("UIListLayout")
+UIListLayout.Padding = UDim.new(0, 5)
+UIListLayout.Parent = Container
+
+local LeftSideContainer = Instance.new("Frame")
+LeftSideContainer.Size = UDim2.new(0, 195, 1, 0)
+LeftSideContainer.Position = UDim2.new(0, -200, 0, 0)
+LeftSideContainer.BackgroundTransparency = 1
+LeftSideContainer.Parent = MainFrame
+
+local LeftSideLayout = Instance.new("UIListLayout")
+LeftSideLayout.Padding = UDim.new(0, 5)
+LeftSideLayout.SortOrder = Enum.SortOrder.LayoutOrder
+LeftSideLayout.Parent = LeftSideContainer
+
+local SpeedConfigFrame, FlyConfigFrame, TeleportFrame, PlayerListScroll, TeleportContent
+
+local function recounterLeftWindows()
+    local takenHeight = 0
+    if SpeedConfigFrame and SpeedConfigFrame.Visible then takenHeight = takenHeight + 100 + 5 end
+    if FlyConfigFrame and FlyConfigFrame.Visible then takenHeight = takenHeight + 100 + 5 end
+    
+    if TeleportFrame and TeleportFrame.Visible then
+        local allowedHeight = 395 - takenHeight
+        if allowedHeight > 242 then allowedHeight = 242 end 
+        if allowedHeight < 90 then allowedHeight = 90 end 
+        
+        TeleportFrame.Size = UDim2.new(0, 195, 0, allowedHeight)
+        if PlayerListScroll and TeleportContent then PlayerListScroll.Size = UDim2.new(1, 0, 1, 0) end
+    end
+end
+
+LeftSideLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(recounterLeftWindows)
+
+local function createLeftFrame(titleText, defaultHeight, order)
+    local frame = Instance.new("Frame")
+    frame.Size = UDim2.new(0, 195, 0, defaultHeight)
+    frame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+    frame.BorderSizePixel = 2
+    frame.BorderColor3 = Color3.fromRGB(40, 40, 40)
+    frame.Visible = false
+    frame.LayoutOrder = order
+    frame.Parent = LeftSideContainer
+    
+    local lblTitle = Instance.new("TextLabel")
+    lblTitle.Size = UDim2.new(1, 0, 0, 40)
+    lblTitle.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+    lblTitle.BorderSizePixel = 1
+    lblTitle.BorderColor3 = Color3.fromRGB(40, 40, 40)
+    lblTitle.Text = "  " .. titleText
+    lblTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+    lblTitle.TextXAlignment = Enum.TextXAlignment.Left
+    lblTitle.Font = Enum.Font.Code
+    lblTitle.TextSize = 14
+    lblTitle.Parent = frame
+    
+    local contentContainer = Instance.new("Frame")
+    contentContainer.Size = UDim2.new(1, -20, 1, -50)
+    contentContainer.Position = UDim2.new(0, 10, 0, 45)
+    contentContainer.BackgroundTransparency = 1
+    contentContainer.Parent = frame
+    
+    local layout = Instance.new("UIListLayout")
+    layout.Padding = UDim.new(0, 2)
+    layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+    layout.SortOrder = Enum.SortOrder.LayoutOrder
+    layout.Parent = contentContainer
+    
+    return frame, contentContainer
+end
+
+local function addConfigInput(labelTxt, defaultVal, parentContainer, callback)
+    local lbl = Instance.new("TextLabel")
+    lbl.Size = UDim2.new(1, 0, 0, 16)
+    lbl.BackgroundTransparency = 1
+    lbl.Text = labelTxt
+    lbl.TextColor3 = Color3.fromRGB(200, 200, 200)
+    lbl.Font = Enum.Font.Code
+    lbl.TextSize = 11
+    lbl.LayoutOrder = 1
+    lbl.Parent = parentContainer
+    
+    local inp = Instance.new("TextBox")
+    inp.Size = UDim2.new(1, 0, 0, 24)
+    inp.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+    inp.BorderSizePixel = 1
+    inp.BorderColor3 = Color3.fromRGB(45, 45, 45)
+    inp.Text = defaultVal
+    inp.TextColor3 = Color3.fromRGB(255, 255, 255)
+    inp.Font = Enum.Font.Code
+    inp.TextSize = 11
+    inp.ClearTextOnFocus = false
+    inp.LayoutOrder = 2
+    inp.Parent = parentContainer
+    
+    inp.FocusLost:Connect(function(enterPressed) if enterPressed then callback(inp.Text) end end)
+    return inp, lbl
+end
+
+SpeedConfigFrame, SpeedContent = createLeftFrame("SET SPEED", 100, 1)
+addConfigInput("WALKSPEED AMOUNT:", "100", SpeedContent, function(txt)
+    local val = tonumber(txt)
+    if val then customWalkSpeed = val if states.speed and LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Humanoid") then LocalPlayer.Character:FindFirstChildOfClass("Humanoid").WalkSpeed = val end end
+end)
+
+FlyConfigFrame, FlyContent = createLeftFrame("SET FLY", 100, 2)
+addConfigInput("FLY SPEED AMOUNT:", "50", FlyContent, function(txt) local val = tonumber(txt) if val then customFlySpeed = val end end)
+TeleportFrame, TeleportContent = createLeftFrame("TELEPORT", 242, 3)
+PlayerListScroll = Instance.new("ScrollingFrame")
+PlayerListScroll.Size = UDim2.new(1, 0, 1, 0)
+PlayerListScroll.BackgroundTransparency = 1
+PlayerListScroll.BorderSizePixel = 0
+PlayerListScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+PlayerListScroll.ScrollBarThickness = 4
+PlayerListScroll.Parent = TeleportContent
+local PlayerListLayout = Instance.new("UIListLayout")
+PlayerListLayout.Padding = UDim.new(0, 4)
+PlayerListLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+PlayerListLayout.Parent = PlayerListScroll
+
+local SettingsFrame = Instance.new("Frame")
+SettingsFrame.Size = UDim2.new(0, 160, 0, 210)
+SettingsFrame.Position = UDim2.new(1, 5, 0, 0)
+SettingsFrame.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
+SettingsFrame.BorderSizePixel = 1
+SettingsFrame.BorderColor3 = Color3.fromRGB(50, 50, 50)
+SettingsFrame.Visible = false
+SettingsFrame.Parent = MainFrame
+
+local SettingsLayout = Instance.new("UIListLayout")
+SettingsLayout.Padding = UDim.new(0, 4)
+SettingsLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+SettingsLayout.SortOrder = Enum.SortOrder.LayoutOrder
+SettingsLayout.Parent = SettingsFrame
+
+local SettingsTitle = Instance.new("TextLabel")
+SettingsTitle.Size = UDim2.new(1, 0, 0, 25)
+SettingsTitle.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+SettingsTitle.BorderSizePixel = 1
+SettingsTitle.BorderColor3 = Color3.fromRGB(40, 40, 40)
+SettingsTitle.Text = "SETTINGS"
+SettingsTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+SettingsTitle.Font = Enum.Font.Code
+SettingsTitle.TextSize = 12
+SettingsTitle.LayoutOrder = 1
+SettingsTitle.Parent = SettingsFrame
+
+local Spacer1 = Instance.new("Frame")
+Spacer1.Size = UDim2.new(1, 0, 0, 4)
+Spacer1.BackgroundTransparency = 1
+Spacer1.LayoutOrder = 2
+Spacer1.Parent = SettingsFrame
+
+local function addSettingsInput(labelTxt, defaultVal, order, callback)
+    local lbl = Instance.new("TextLabel") lbl.Size = UDim2.new(0, 140, 0, 16) lbl.BackgroundTransparency = 1 lbl.Text = labelTxt lbl.TextColor3 = Color3.fromRGB(200, 200, 200) lbl.Font = Enum.Font.Code lbl.TextSize = 11 lbl.LayoutOrder = order lbl.Parent = SettingsFrame
+    local inp = Instance.new("TextBox") inp.Size = UDim2.new(0, 140, 0, 24) inp.BackgroundColor3 = Color3.fromRGB(20, 20, 20) inp.BorderSizePixel = 1 inp.BorderColor3 = Color3.fromRGB(40, 40, 40) inp.Text = defaultVal inp.TextColor3 = Color3.fromRGB(255, 255, 255) inp.Font = Enum.Font.Code inp.TextSize = 11 inp.ClearTextOnFocus = false inp.LayoutOrder = order + 1 inp.Parent = SettingsFrame
+    inp.FocusLost:Connect(function(enterPressed) if enterPressed then callback(inp.Text) end end)
+end
+
+addSettingsInput("FRAME COLOR:", "#282828", 3, function(txt)
+    local hex = txt:gsub("#", "")
+    if #hex == 6 then
+        local r, g, b = tonumber(hex:sub(1, 2), 16), tonumber(hex:sub(3, 4), 16), tonumber(hex:sub(5, 6), 16)
+        if r and g and b then
+            local newColor = Color3.fromRGB(r, g, b)
+            MainFrame.BorderColor3 = newColor Title.BorderColor3 = newColor SettingsFrame.BorderColor3 = newColor SettingsTitle.BorderColor3 = newColor TeleportFrame.BorderColor3 = newColor KeyFrame.BorderColor3 = newColor KeyTitle.BorderColor3 = newColor
+            SpeedConfigFrame.BorderColor3 = newColor FlyConfigFrame.BorderColor3 = newColor SpeedConfigFrame:FindFirstChildOfClass("TextLabel").BorderColor3 = newColor FlyConfigFrame:FindFirstChildOfClass("TextLabel").BorderColor3 = newColor TeleportFrame:FindFirstChildOfClass("TextLabel").BorderColor3 = newColor
+            for _, button in ipairs(createdButtons) do button.BorderColor3 = newColor end
+        end
+    end
+end)
+
+addSettingsInput("BACKGROUND COLOR:", "#000000", 5, function(txt)
+    local hex = txt:gsub("#", "")
+    if #hex == 6 then
+        local r, g, b = tonumber(hex:sub(1, 2), 16), tonumber(hex:sub(3, 4), 16), tonumber(hex:sub(5, 6), 16)
+        if r and g and b then
+            local newColor = Color3.fromRGB(r, g, b)
+            MainFrame.BackgroundColor3 = newColor SettingsFrame.BackgroundColor3 = newColor TeleportFrame.BackgroundColor3 = newColor SpeedConfigFrame.BackgroundColor3 = newColor FlyConfigFrame.BackgroundColor3 = newColor KeyFrame.BackgroundColor3 = newColor
+        end
+    end
+end)
+
+local DestructBtn = Instance.new("TextButton")
+DestructBtn.Size = UDim2.new(0, 140, 0, 30) DestructBtn.BackgroundColor3 = Color3.fromRGB(40, 10, 10) DestructBtn.BorderSizePixel = 1 DestructBtn.BorderColor3 = Color3.fromRGB(80, 20, 20) DestructBtn.Text = "SELF DESTRUCT" DestructBtn.TextColor3 = Color3.fromRGB(255, 50, 50) DestructBtn.Font = Enum.Font.Code DestructBtn.TextSize = 11 DestructBtn.LayoutOrder = 8 DestructBtn.Parent = SettingsFrame
+DestructBtn.MouseButton1Click:Connect(function()
+    if flyConnection then flyConnection:Disconnect() end if aimConnection then aimConnection:Disconnect() end
+    local hum = LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Humanoid") if hum then hum.WalkSpeed = 16 hum.PlatformStand = false end
+    Lighting.Ambient = originalLighting.Ambient Lighting.OutdoorAmbient = originalLighting.OutdoorAmbient Lighting.Brightness = originalLighting.Brightness Lighting.ClockTime = originalLighting.ClockTime
+    for part, original in pairs(originalTransparencies) do if part and part.Parent then part.LocalTransparencyModifier = original end end
+    ScreenGui:Destroy()
+end)
+
+SettingsIcon.MouseButton1Click:Connect(function() SettingsFrame.Visible = not SettingsFrame.Visible end)
+local COLOR_ON = Color3.fromRGB(0, 255, 100) local COLOR_OFF = Color3.fromRGB(255, 50, 50)
+
+local function createComplexButton(configName, label, hasConfig, configFrame, callback)
+    local row = Instance.new("Frame") row.Size = UDim2.new(1, 0, 0, 32) row.BackgroundTransparency = 1 row.Parent = Container
+    local btn = Instance.new("TextButton") btn.Size = hasConfig and UDim2.new(1, -35, 1, 0) or UDim2.new(1, 0, 1, 0) btn.BackgroundColor3 = Color3.fromRGB(15, 15, 15) btn.BorderSizePixel = 1 btn.BorderColor3 = Color3.fromRGB(45, 45, 45) btn.Text = label btn.Font = Enum.Font.Code btn.TextSize = 13 btn.TextColor3 = COLOR_OFF btn.AutoButtonColor = true btn.Parent = row table.insert(createdButtons, btn)
+    btn.MouseButton1Click:Connect(function() states[configName] = not states[configName] btn.TextColor3 = states[configName] and COLOR_ON or COLOR_OFF callback(states[configName]) end)
+    if hasConfig then
+        local cfg = Instance.new("TextButton") cfg.Size = UDim2.new(0, 30, 1, 0) cfg.Position = UDim2.new(1, -30, 0, 0) cfg.BackgroundColor3 = Color3.fromRGB(25, 25, 25) cfg.BorderSizePixel = 1 cfg.BorderColor3 = Color3.fromRGB(45, 45, 45) cfg.Text = "[+]" cfg.Font = Enum.Font.Code cfg.TextSize = 11 cfg.TextColor3 = Color3.fromRGB(200, 200, 200) cfg.Parent = row table.insert(createdButtons, cfg)
+        cfg.MouseButton1Click:Connect(function() configFrame.Visible = not configFrame.Visible recounterLeftWindows() end)
+    end
+end
+createComplexButton("speed", "WALKSPEED", true, SpeedConfigFrame, function(state) local hum = LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Humanoid") if hum then hum.WalkSpeed = state and customWalkSpeed or 16 end end)
+LocalPlayer.CharacterAdded:Connect(function(char) if states.speed then local hum = char:WaitForChild("Humanoid", 5) if hum then hum.WalkSpeed = customWalkSpeed end end end)
+createComplexButton("infJump", "INFINITE JUMP", false, nil, function() end)
+UserInputService.JumpRequest:Connect(function() if states.infJump then local hum = LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Humanoid") if hum then hum:ChangeState(Enum.HumanoidStateType.Jumping) end end end)
+createComplexButton("noclip", "NOCLIP", false, nil, function() end)
+RunService.Stepped:Connect(function() if states.noclip and LocalPlayer.Character then for _, part in ipairs(LocalPlayer.Character:GetChildren()) do if part:IsA("BasePart") then part.CanCollide = false end end end end)
+
+createComplexButton("fly", "FLY", true, FlyConfigFrame, function(state)
+    local char = LocalPlayer.Character local hrp = char and char:FindFirstChild("HumanoidRootPart") local hum = char and char:FindFirstChildOfClass("Humanoid") if not hrp or not hum then return end
+    if flyConnection then flyConnection:Disconnect() end
+    if hrp:FindFirstChild("FlyBV") then hrp.FlyBV:Destroy() end if hrp:FindFirstChild("FlyBG") then hrp.FlyBG:Destroy() end
+    if state then
+        hum.PlatformStand = true local bv = Instance.new("BodyVelocity") bv.Name = "FlyBV" bv.MaxForce = Vector3.new(math.huge, math.huge, math.huge) bv.Velocity = Vector3.zero bv.Parent = hrp
+        local bg = Instance.new("BodyGyro") bg.Name = "FlyBG" bg.MaxTorque = Vector3.new(math.huge, math.huge, math.huge) bg.CFrame = hrp.CFrame bg.Parent = hrp
+        flyConnection = RunService.Heartbeat:Connect(function()
+            if not states.fly or not char or not hrp or not bv.Parent then if flyConnection then flyConnection:Disconnect() end if hum then hum.PlatformStand = false end return end
+            hum.PlatformStand = true local cam = workspace.CurrentCamera local moveDir = Vector3.zero
+            if UserInputService:IsKeyDown(Enum.KeyCode.W) then moveDir += cam.CFrame.LookVector end if UserInputService:IsKeyDown(Enum.KeyCode.S) then moveDir -= cam.CFrame.LookVector end if UserInputService:IsKeyDown(Enum.KeyCode.A) then moveDir -= cam.CFrame.RightVector end if UserInputService:IsKeyDown(Enum.KeyCode.D) then moveDir += cam.CFrame.RightVector end if UserInputService:IsKeyDown(Enum.KeyCode.Space) then moveDir += Vector3.new(0, 1, 0) end if UserInputService:IsKeyDown(Enum.KeyCode.LeftShift) then moveDir -= Vector3.new(0, 1, 0) end
+            bv.Velocity = moveDir * customFlySpeed bg.CFrame = cam.CFrame
+        end)
+    else hum.PlatformStand = false end
+end)
+
+local function applyESP(player)
+    if player == LocalPlayer then return end
+    player.CharacterAdded:Connect(function(char) if states.esp then task.wait(0.5) if not char:FindFirstChild("HighlightESP") then local hl = Instance.new("Highlight") hl.Name = "HighlightESP" hl.FillColor = Color3.fromRGB(255, 0, 0) hl.FillTransparency = 0.5 hl.OutlineColor = Color3.fromRGB(255, 255, 255) hl.Adornee = char hl.Parent = char end end end)
+end
+createComplexButton("esp", "WALLHACK", false, nil, function(state)
+    for _, p in ipairs(Players:GetPlayers()) do if p.Character then local oldESP = p.Character:FindFirstChild("HighlightESP") if oldESP then oldESP:Destroy() end if state and p ~= LocalPlayer then local hl = Instance.new("Highlight") hl.Name = "HighlightESP" hl.FillColor = Color3.fromRGB(255, 0, 0) hl.FillTransparency = 0.5 hl.OutlineColor = Color3.fromRGB(255, 255, 255) hl.Adornee = p.Character hl.Parent = p.Character end end end
+end)
+Players.PlayerAdded:Connect(applyESP) for _, p in ipairs(Players:GetPlayers()) do applyESP(p) end
+
+local function getClosestPlayerToCursor()
+    local closestPlayer = nil local shortestDistance = math.huge local camera = workspace.CurrentCamera
+    for _, player in ipairs(Players:GetPlayers()) do if player ~= LocalPlayer and player.Character and player.Character:FindFirstChild("Head") and player.Character:FindFirstChildOfClass("Humanoid") and player.Character:FindFirstChildOfClass("Humanoid").Health > 0 then local screenPos, onScreen = camera:WorldToViewportPoint(player.Character.Head.Position) if onScreen then local distance = (Vector2.new(screenPos.X, screenPos.Y) - UserInputService:GetMouseLocation()).Magnitude if distance < shortestDistance then shortestDistance = distance closestPlayer = player end end end end
+    return closestPlayer
+end
+createComplexButton("aimbot", "AIMBOT (HOLD RMB)", false, nil, function(state)
+    if aimConnection then aimConnection:Disconnect() end
+    if state then aimConnection = RunService.RenderStepped:Connect(function() if states.aimbot and UserInputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton2) then local target = getClosestPlayerToCursor() if target and target.Character and target.Character:FindFirstChild("Head") then workspace.CurrentCamera.CFrame = CFrame.new(workspace.CurrentCamera.CFrame.Position, target.Character.Head.Position) end end end) end
+end)
+
+local function refreshXray(state)
+    for _, obj in ipairs(workspace:GetDescendants()) do if obj:IsA("BasePart") and not obj:IsDescendantOf(LocalPlayer.Character) and not Players:GetPlayerFromCharacter(obj.Parent) then if state then if originalTransparencies[obj] == nil then originalTransparencies[obj] = obj.LocalTransparencyModifier end obj.LocalTransparencyModifier = 0.85 else if originalTransparencies[obj] ~= nil then obj.LocalTransparencyModifier = originalTransparencies[obj] originalTransparencies[obj] = nil end end end end
+end
+local xrayBtnRow = Instance.new("Frame") xrayBtnRow.Size = UDim2.new(1, 0, 0, 32) xrayBtnRow.BackgroundTransparency = 1 xrayBtnRow.Parent = Container
+local xrayBtn = Instance.new("TextButton") xrayBtn.Size = UDim2.new(1, 0, 1, 0) xrayBtn.BackgroundColor3 = Color3.fromRGB(15, 15, 15) xrayBtn.BorderSizePixel = 1 xrayBtn.BorderColor3 = Color3.fromRGB(45, 45, 45) xrayBtn.Text = "X-RAY (PRESS X)" xrayBtn.Font = Enum.Font.Code xrayBtn.TextSize = 13 xrayBtn.TextColor3 = COLOR_OFF xrayBtn.AutoButtonColor = true xrayBtn.Parent = xrayBtnRow table.insert(createdButtons, xrayBtn)
+xrayBtn.MouseButton1Click:Connect(function() states.xray = not states.xray xrayBtn.TextColor3 = states.xray and COLOR_ON or COLOR_OFF refreshXray(states.xray) end)
+UserInputService.InputBegan:Connect(function(input, gp) if not gp and input.KeyCode == Enum.KeyCode.X then states.xray = not states.xray xrayBtn.TextColor3 = states.xray and COLOR_ON or COLOR_OFF refreshXray(states.xray) end end)
+
+createComplexButton("fullbright", "FULLBRIGHT", false, nil, function(state)
+    if state then Lighting.Ambient = Color3.fromRGB(255, 255, 255) Lighting.OutdoorAmbient = Color3.fromRGB(255, 255, 255) Lighting.Brightness = 2 Lighting.ClockTime = 14 else Lighting.Ambient = originalLighting.Ambient Lighting.OutdoorAmbient = originalLighting.OutdoorAmbient Lighting.Brightness = originalLighting.Brightness Lighting.ClockTime = originalLighting.ClockTime end
+end)
+
+local function updatePlayerList()
+    for _, child in ipairs(PlayerListScroll:GetChildren()) do if child:IsA("TextButton") then child:Destroy() end end
+    local count = 0
+    for _, player in ipairs(Players:GetPlayers()) do
+        if player ~= LocalPlayer then
+            count = count + 1 local pBtn = Instance.new("TextButton") pBtn.Size = UDim2.new(1, -10, 0, 24) pBtn.BackgroundColor3 = Color3.fromRGB(20, 20, 20) pBtn.BorderSizePixel = 1 pBtn.BorderColor3 = MainFrame.BorderColor3 pBtn.Text = player.Name pBtn.TextColor3 = Color3.fromRGB(255, 255, 255) pBtn.Font = Enum.Font.Code pBtn.TextSize = 11 pBtn.Parent = PlayerListScroll
+            pBtn.MouseButton1Click:Connect(function() if player.Character and player.Character:FindFirstChild("HumanoidRootPart") and LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart") then LocalPlayer.Character.HumanoidRootPart.CFrame = player.Character.HumanoidRootPart.CFrame * CFrame.new(0, 0, 3) end end)
+        end
+    end
+    PlayerListScroll.CanvasSize = UDim2.new(0, 0, 0, count * 28)
+end
+Players.PlayerAdded:Connect(updatePlayerList) Players.PlayerRemoving:Connect(updatePlayerList)
+
+createComplexButton("tp", "TP TO PLAYER", false, nil, function(state) TeleportFrame.Visible = state recounterLeftWindows() if state then updatePlayerList() end end)

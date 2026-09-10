@@ -68,7 +68,7 @@ SubmitBtn.TextSize = 13
 SubmitBtn.Parent = KeyFrame
 
 local function checkKey()
-    if KeyInput.Text == "67nigger" then
+    if KeyInput.Text == "2137" then
         KeyFrame:Destroy()
         MainFrame.Visible = true
     else
